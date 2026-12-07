@@ -33,6 +33,9 @@ openai = [
     "openai>=3.31.0",
     "pypdf[crypto]>=6.20.1",
 ]
+readanydoc = [
+    "readanydoc[engine]>=0.4.13",
+]
 
 [project.scripts]
 wholedoc-bench = "wholedoc_bench.cli:main"

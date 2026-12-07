@@ -1,0 +1,16 @@
+# ReadAnyDoc itself is free (Apache-2.0); the cost is the Claude Haiku 5.5 calls on the user's key.
+[[rate]]
+meter = "input_tokens"
+usd = 0.10
+per = 1_000_000
+effective = 2026-09-22
+checked = 2026-12-07
+source = "https://platform.claude.com/docs/en/about-claude/pricing"
+
+[[rate]]
+meter = "output_tokens"
+usd = 0.50
+per = 1_000_000
+effective = 2026-09-22
+checked = 2026-12-07
+source = "https://platform.claude.com/docs/en/about-claude/pricing"
