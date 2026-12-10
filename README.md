@@ -80,7 +80,7 @@ responses and the dated list prices in [`prices/`](prices). Cost never changes t
 | LlamaParse | `llamaparse` | | [`configs/llamaparse/`](configs/llamaparse): `fast`, `cost_effective`, `agentic` (default), `agentic_plus` |
 | Databricks `ai_parse_document` | `databricks` | | none |
 | Anthropic Claude | `anthropic` | `--extra anthropic` | [`configs/anthropic/`](configs/anthropic): Claude Opus 5.5 and Claude Fable 5.1 |
-| ReadAnyDoc | `readanydoc` | `--extra readanydoc` | [`configs/readanydoc/`](configs/readanydoc): `read_figures` (off by default; on reads charts in full) |
+| ReadAnyDoc | `readanydoc` | `--extra readanydoc` | [`configs/readanydoc/`](configs/readanydoc): `read_figures` (on by default: reads charts in full; `no-figures` turns it off) |
 | OpenAI GPT | `openai` | `--extra openai` | [`configs/openai/`](configs/openai): GPT-6.1 Sol and GPT-6 Luna |
 | Docling | `docling` | `--extra parsers` | `chart_extraction` (on by default) |
 | MarkItDown | `markitdown` | `--extra parsers` | none |
@@ -206,7 +206,7 @@ saved in plain text with the predictions and results.
 | Azure | `AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT`, `AZURE_DOCUMENT_INTELLIGENCE_KEY` |
 | Anthropic | `ANTHROPIC_API_KEY` |
 | OpenAI | `OPENAI_API_KEY` |
-| ReadAnyDoc | `ANTHROPIC_API_KEY` (it calls Claude Haiku 5.5 on your key) |
+| ReadAnyDoc | `ANTHROPIC_API_KEY` (it calls Claude Haiku 5.5, and Claude Sonnet 5.5 for handwritten pages, on your key) |
 | Reducto | `REDUCTO_API_KEY` |
 | Extend | `EXTEND_API_KEY`, optional `EXTEND_WORKSPACE_ID` |
 | LlamaParse | `LLAMA_CLOUD_API_KEY` |

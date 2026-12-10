@@ -20,6 +20,7 @@ parsers = [
     "docling==2.131.0",
     "markitdown[docx,pdf,xlsx]==0.1.8",
     "pymupdf==2.0",
+    "rapidocr==3.9.2",
 ]
 textract = [
     "boto3>=1.43.113",
@@ -34,8 +35,11 @@ openai = [
     "pypdf[crypto]>=6.20.1",
 ]
 readanydoc = [
-    "readanydoc[engine]>=0.4.13",
+    "readanydoc[engine]==0.4.13",
 ]
+
+[tool.uv]
+conflicts = [[{ extra = "parsers" }, { extra = "readanydoc" }]]
 
 [project.scripts]
 wholedoc-bench = "wholedoc_bench.cli:main"
