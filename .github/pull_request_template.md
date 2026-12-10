@@ -32,4 +32,4 @@
 
 ## Notes
 
-<!-- Known gaps, the setting you suggest for the leaderboard, and whether the parser was trained or tuned on this benchmark. -->
+<!-- Questions for the maintainers, and anything we should know when we run your parser ourselves. -->
