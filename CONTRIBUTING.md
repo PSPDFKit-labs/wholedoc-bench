@@ -1,32 +1,33 @@
 # Contributing
 
 This guide is for parser vendors who add or change a provider, and for any other pull request.
-Read it before you open the pull request. A maintainer reviews a pull request only when its
-checklist passes.
+Read it before you open the pull request.
 
 ## How a pull request moves
 
-1. Open the pull request as a **draft**.
-2. Do every item in the [checklist](#checklist). The pull request template repeats it.
-3. Click **Ready for review**. A maintainer then adds the `ready for review` label.
-4. The maintainer reviews it. If changes are necessary, the label changes to `waiting on author`.
-5. Push the fixes as new commits, answer each comment, and click **Re-request review**.
-   The label goes back to `ready for review`.
+1. Open the pull request as a **draft** while you work on it.
+2. When it is ready, click **Ready for review**. A workflow then adds the `ready for review`
+   label. Maintainers review only pull requests with this label.
+3. If a maintainer requests changes, the label changes to `waiting on author`.
+4. Push the fixes as new commits, answer each comment, and click **Re-request review**. The
+   workflow adds `ready for review` again.
 
 Do not force-push while a review is open. A force-push detaches the review comments from the
 code.
 
 ### Labels
 
-Maintainers set the labels. Authors from a fork cannot set them.
+| Label | Who sets it | Meaning |
+|---|---|---|
+| `ready for review` | The author, with **Ready for review** or **Re-request review** | A maintainer reviews it next. |
+| `waiting on author` | A maintainer | The maintainer requested changes. The author acts next. |
+| `blocked` | A maintainer | It waits on a maintainer decision, for example a schema change. |
+| `provider` | A maintainer | It adds or changes a parser adapter. |
+| `dependencies` | A maintainer | It changes `pyproject.toml` or `uv.lock`. |
 
-| Label | Meaning |
-|---|---|
-| `ready for review` | The checklist passes. A maintainer reviews it next. |
-| `waiting on author` | A maintainer requested changes. The author acts next. |
-| `blocked` | It waits on a maintainer decision, for example a schema change. |
-| `provider` | It adds or changes a parser adapter. |
-| `dependencies` | It changes `pyproject.toml` or `uv.lock`. |
+GitHub does not let authors from a fork set labels. The
+[review labels workflow](.github/workflows/review-labels.yml) sets `ready for review` for them.
+Converting the pull request back to a draft removes the label.
 
 Maintainers find the review queue with
 [`is:pr is:open label:"ready for review"`](https://github.com/PSPDFKit-labs/wholedoc-bench/pulls?q=is%3Apr+is%3Aopen+label%3A%22ready+for+review%22).
@@ -105,9 +106,9 @@ version, and its results then change.
 
   A line here means that your change removed a package or changed its version.
 
-## Checklist
+## Before you click Ready for review
 
-Run these before you click **Ready for review**:
+Rebase on the latest `main`, and run:
 
 ```bash
 uv sync --extra <name>    # leave out --extra if the provider needs no package
@@ -116,11 +117,5 @@ uv run pytest
 uv run pyright src/wholedoc_bench/providers/<name>.py tests/providers/test_<name>.py
 ```
 
-- [ ] The branch is rebased on the latest `main`.
-- [ ] `pre-commit`, `pytest` and `pyright` on your files pass.
-- [ ] The `uv.lock` check above prints nothing, or the description says which package moves and why.
-- [ ] For a provider: every file in [Add a provider](#add-a-provider) is there, and the tests cover `fetch`, `normalize`, `usage` and `prepare`.
-- [ ] The description gives the parser version, the scores on the public sample for each config, the coverage and the cost.
-
-The leaderboard ranks only runs that the maintainers make. Your scores in the description help
+The leaderboard ranks only runs that the maintainers make. Your scores in the pull request help
 the review. They do not go on the leaderboard.

@@ -1,15 +1,35 @@
-<!-- Read CONTRIBUTING.md first. Open this pull request as a draft, and click Ready for review when every box is ticked. -->
+<!-- Adding or changing a parser? Read CONTRIBUTING.md first. For other changes, keep "What it changes" and "Notes" only. -->
 
-## What it changes
+## Provider
 
+- **Parser:**
+- **`--provider` name:**
+- **Version tested:**
+- **Docs or homepage:**
+- **Access:** <!-- public API, open weights, or local package -->
 
-## Results on the public sample
+## What it adds
 
-<!-- For a provider: parser version, the score per track for each config, coverage and cost. Delete this section for other changes. -->
+<!-- The adapter, its settings and configs, the price file, the extra in pyproject.toml, and the tests. -->
 
-## Checklist
+## Public sample run
 
-- [ ] The branch is rebased on the latest `main`.
-- [ ] `uv run pre-commit run --all-files`, `uv run pytest` and `uv run pyright` on the changed files pass.
-- [ ] `git diff origin/main -- uv.lock | grep -E '^-(name|version) = '` prints nothing, or the description says which package moves and why.
-- [ ] For a provider: every file in [Add a provider](https://github.com/PSPDFKit-labs/wholedoc-bench/blob/main/CONTRIBUTING.md#add-a-provider) is there, and the tests cover `fetch`, `normalize`, `usage` and `prepare`.
+<!-- Sample tag, the config, and the date of the run. -->
+
+| Track | `<config>` |
+|---|---|
+| T1 Text fidelity | |
+| T2 Reading order | |
+| T3 Structure and formatting | |
+| T4 Tables | |
+| T5 Machine-readable content | |
+| T6 Charts | |
+| T7 Visual grounding | |
+| Overall | |
+
+- **Coverage:**
+- **Cost:**
+
+## Notes
+
+<!-- Known gaps, the setting you suggest for the leaderboard, and whether the parser was trained or tuned on this benchmark. -->
