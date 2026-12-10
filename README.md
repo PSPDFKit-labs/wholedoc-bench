@@ -223,6 +223,11 @@ A missing key stops a run before any output changes. Offline replay and scoring 
 
 Add `--help` to any command for its options.
 
+## Contributing
+
+To add a parser or change the code, read [CONTRIBUTING.md](CONTRIBUTING.md) before you open a
+pull request. It gives the review steps, the files a new provider needs, and the `uv.lock` rules.
+
 ## Citation
 
 ```bibtex
