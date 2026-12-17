@@ -13,6 +13,7 @@ from wholedoc_bench.providers.local import (
 )
 from wholedoc_bench.providers.nutrient import NutrientProvider
 from wholedoc_bench.providers.openai import OpenAIProvider
+from wholedoc_bench.providers.readanydoc import ReadAnyDocProvider
 from wholedoc_bench.providers.reducto import ReductoProvider
 from wholedoc_bench.providers.textract import TextractProvider
 
@@ -28,6 +29,7 @@ PROVIDERS: dict[str, type[Provider]] = {
         OpenAIProvider,
         LlamaParseProvider,
         DatabricksProvider,
+        ReadAnyDocProvider,
         PdftotextProvider,
         PymupdfProvider,
         MarkitdownProvider,
@@ -51,6 +53,7 @@ __all__ = [
     "PdftotextProvider",
     "Provider",
     "PymupdfProvider",
+    "ReadAnyDocProvider",
     "RawResult",
     "TextractProvider",
     "clip_box",

@@ -41,6 +41,7 @@ def test_every_provider_is_registered_by_its_name() -> None:
         "openai",
         "pdftotext",
         "pymupdf",
+        "readanydoc",
         "reducto",
         "textract",
     ]
